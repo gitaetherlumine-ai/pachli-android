@@ -18,6 +18,7 @@
 package app.pachli.components.account
 
 import android.animation.ArgbEvaluator
+import android.app.assist.AssistContent
 import android.content.Intent
 import android.content.res.ColorStateList
 import android.graphics.Color
@@ -39,6 +40,7 @@ import androidx.annotation.Px
 import androidx.appcompat.app.AlertDialog
 import androidx.appcompat.content.res.AppCompatResources
 import androidx.core.app.ActivityOptionsCompat
+import androidx.core.net.toUri
 import androidx.core.view.MenuProvider
 import androidx.core.view.ViewGroupCompat
 import androidx.core.view.children
@@ -1034,6 +1036,12 @@ class AccountActivity :
     override fun onViewAccount(accountId: String) {
         val intent = AccountActivityIntent(this, intent.pachliAccountId, accountId)
         startActivityWithDefaultTransition(intent)
+    }
+
+    /** Shares the account's URL from the "Recents" screen once the account has loaded. */
+    override fun onProvideAssistContent(outContent: AssistContent) {
+        super.onProvideAssistContent(outContent)
+        viewModel.accountData.value.get()?.getOrNull()?.let { outContent.webUri = it.url.toUri() }
     }
 
     override fun onViewUrl(url: String) {

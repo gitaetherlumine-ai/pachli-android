@@ -16,8 +16,10 @@
 
 package app.pachli.components.viewthread
 
+import android.app.assist.AssistContent
 import android.os.Bundle
 import androidx.activity.enableEdgeToEdge
+import androidx.core.net.toUri
 import androidx.core.view.ViewGroupCompat
 import androidx.fragment.app.commit
 import app.pachli.R
@@ -66,6 +68,17 @@ class ViewThreadActivity : ViewUrlActivity() {
         supportFragmentManager.commit {
             replace(R.id.fragment_container, fragment, FRAGMENT_TAG + id)
         }
+    }
+
+    /**
+     * Shares the thread's URL from the "Recents" screen: the detailed status once
+     * it has loaded, otherwise the URL the thread was opened with (if any).
+     */
+    override fun onProvideAssistContent(outContent: AssistContent) {
+        super.onProvideAssistContent(outContent)
+        val url = binding.fragmentContainer.getFragment<ViewThreadFragment?>()?.detailedStatusUrl()
+            ?: ViewThreadActivityIntent.getUrl(intent)
+        url?.let { outContent.webUri = it.toUri() }
     }
 
     companion object {

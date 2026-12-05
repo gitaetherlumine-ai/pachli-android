@@ -474,6 +474,9 @@ class ViewThreadFragment :
         viewModel.clearWarning(viewData)
     }
 
+    /** URL of the thread's detailed status, null until it has loaded. */
+    fun detailedStatusUrl(): String? = viewModel.detailedStatus()?.actionable?.url
+
     override fun onReselect() {
         binding.recyclerView.scrollToPosition(0)
     }

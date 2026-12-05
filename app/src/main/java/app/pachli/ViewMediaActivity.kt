@@ -21,6 +21,7 @@ import android.Manifest
 import android.animation.Animator
 import android.animation.AnimatorListenerAdapter
 import android.app.DownloadManager
+import android.app.assist.AssistContent
 import android.content.BroadcastReceiver
 import android.content.Context
 import android.content.Intent
@@ -40,6 +41,7 @@ import androidx.activity.enableEdgeToEdge
 import androidx.activity.viewModels
 import androidx.core.app.ShareCompat
 import androidx.core.content.FileProvider
+import androidx.core.net.toUri
 import androidx.core.transition.doOnEnd
 import androidx.core.view.ViewGroupCompat
 import androidx.core.view.WindowInsetsCompat
@@ -287,6 +289,13 @@ class ViewMediaActivity : BaseActivity(), MediaActionsListener {
                 },
             )
             .start()
+    }
+
+    /** Shares the URL of the media being shown from the "Recents" screen. */
+    override fun onProvideAssistContent(outContent: AssistContent) {
+        super.onProvideAssistContent(outContent)
+        val url = imageUrl ?: attachmentViewData?.getOrNull(binding.viewPager.currentItem)?.attachment?.url
+        url?.let { outContent.webUri = it.toUri() }
     }
 
     private fun getPageTitle(position: Int): CharSequence {
